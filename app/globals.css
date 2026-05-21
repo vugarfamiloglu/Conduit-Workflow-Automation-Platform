@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body { height: 100%; }
+body { @apply bg-paper-50 text-ink-800 antialiased font-sans; }
+
+::selection { background: rgba(99,102,241,0.25); color: #18181b; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.45); }
+
+@layer components {
+  .card  { @apply rounded-xl border border-line bg-white shadow-soft; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-paper-50;
+  }
+  .btn-primary   { @apply btn bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500; }
+  .btn-secondary { @apply btn bg-white border border-line text-ink-800 hover:bg-paper-100; }
+  .btn-ghost     { @apply btn text-muted hover:bg-paper-100 hover:text-ink-800; }
+  .btn-danger    { @apply btn bg-danger text-white hover:bg-rose-700; }
+  .btn-xs        { @apply px-2 py-1 text-[11.5px]; }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-1.5 text-[13px]
+           focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500;
+  }
+  .label { @apply mb-1 block text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted; }
+
+  .pill { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium; }
+  .pill-ok    { @apply pill bg-emerald-100 text-emerald-700; }
+  .pill-fail  { @apply pill bg-rose-100 text-rose-700; }
+  .pill-warn  { @apply pill bg-amber-100 text-amber-700; }
+  .pill-idle  { @apply pill bg-paper-200 text-muted; }
+  .pill-run   { @apply pill bg-indigo-100 text-indigo-700; }
+
+  .data-table { @apply w-full text-[13px]; }
+  .data-table thead { @apply text-[10.5px] uppercase tracking-wider text-muted; }
+  .data-table thead th { @apply px-3 py-2 text-left font-medium border-b border-line; }
+  .data-table tbody tr { @apply border-b border-line/60 hover:bg-paper-100/60 transition-colors; }
+  .data-table tbody td { @apply px-3 py-2 align-middle; }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-sm animate-fade-in;
+  }
+  .modal { @apply relative w-full max-w-md card animate-pop-in; }
+
+  .num { @apply font-mono tabular-nums; }
+}
+
+/* Canvas dot grid */
+.canvas-bg {
+  background-color: #fafaf9;
+  background-image: radial-gradient(circle, #d6d3d1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
